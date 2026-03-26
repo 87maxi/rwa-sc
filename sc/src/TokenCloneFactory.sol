@@ -13,8 +13,7 @@ import {TokenCloneable} from "./TokenCloneable.sol";
 contract TokenCloneFactory is Ownable {
     using Clones for address;
 
-    // Implementation contract that will be cloned
-    address public immutable implementation;
+    address public immutable IMPLEMENTATION;
 
     // Mapping to track all created tokens by admin
     mapping(address => address[]) public adminTokens;
@@ -36,8 +35,7 @@ contract TokenCloneFactory is Ownable {
      * @param initialOwner Owner of the factory contract
      */
     constructor(address initialOwner) Ownable(initialOwner) {
-        // Deploy the implementation contract
-        implementation = address(new TokenCloneable());
+        IMPLEMENTATION = address(new TokenCloneable());
     }
 
     /**
@@ -59,7 +57,7 @@ contract TokenCloneFactory is Ownable {
         require(bytes(symbol_).length > 0, "Token symbol required");
 
         // Clone the implementation contract
-        token = implementation.clone();
+        token = IMPLEMENTATION.clone();
 
         // Initialize the clone
         TokenCloneable(token).initialize(name_, symbol_, decimals_, admin);
@@ -98,7 +96,7 @@ contract TokenCloneFactory is Ownable {
         require(bytes(symbol_).length > 0, "Token symbol required");
 
         // Clone the implementation contract
-        token = implementation.clone();
+        token = IMPLEMENTATION.clone();
 
         // Initialize the clone with factory as temporary admin
         TokenCloneable tokenContract = TokenCloneable(token);

@@ -43,7 +43,7 @@ contract MaxBalanceComplianceTest is Test {
         compliance.setTokenContract(address(token));
     }
 
-    function test_Constructor() public {
+    function test_Constructor() public view {
         assertEq(compliance.maxBalance(), MAX_BALANCE);
         assertEq(compliance.owner(), owner);
         assertEq(compliance.tokenContract(), address(token));

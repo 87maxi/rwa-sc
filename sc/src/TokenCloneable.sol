@@ -46,11 +46,6 @@ contract TokenCloneable is ERC20Upgradeable, AccessControlUpgradeable, PausableU
     // Flag to bypass compliance for forced transfers
     bool private bypassCompliance;
 
-    /// @custom:oz-upgrades-unsafe-allow constructor
-    constructor() {
-        _disableInitializers();
-    }
-
     /**
      * @dev Initialize the token contract (replaces constructor for clones)
      * @param name_ Token name

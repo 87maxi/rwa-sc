@@ -44,12 +44,13 @@ contract ComplianceAggregator is ICompliance, Ownable {
 
     constructor(address initialOwner) Ownable(initialOwner) {}
 
-    /**
-     * @dev Modifier to allow only owner or the token itself
-     */
     modifier onlyOwnerOrToken(address token) {
-        require(msg.sender == owner() || msg.sender == token, "Only owner or token can call");
+        _onlyOwnerOrToken(token);
         _;
+    }
+
+    function _onlyOwnerOrToken(address token) internal view {
+        require(msg.sender == owner() || msg.sender == token, "Only owner or token can call");
     }
 
     /**

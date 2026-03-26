@@ -5,9 +5,7 @@ import {Script, console} from "forge-std/Script.sol";
 import {TokenCloneFactory} from "../src/TokenCloneFactory.sol";
 import {IdentityCloneFactory} from "../src/IdentityCloneFactory.sol";
 import {ClaimTopicsRegistryCloneFactory} from "../src/ClaimTopicsRegistryCloneFactory.sol";
-import {TokenCloneable} from "../src/TokenCloneable.sol";
 import {IdentityCloneable} from "../src/IdentityCloneable.sol";
-import {ClaimTopicsRegistryCloneable} from "../src/ClaimTopicsRegistryCloneable.sol";
 import {IdentityRegistry} from "../src/IdentityRegistry.sol";
 import {TrustedIssuersRegistry} from "../src/TrustedIssuersRegistry.sol";
 

@@ -32,11 +32,15 @@ contract MaxHoldersCompliance is ICompliance, Ownable {
     event AuthorizedCallerRemoved(address indexed caller);
 
     modifier onlyTokenOrAuthorized() {
+        _onlyTokenOrAuthorized();
+        _;
+    }
+
+    function _onlyTokenOrAuthorized() internal view {
         require(
             msg.sender == tokenContract || authorizedCallers[msg.sender],
             "Only token contract or authorized caller"
         );
-        _;
     }
 
     constructor(address initialOwner, uint256 _maxHolders) Ownable(initialOwner) {

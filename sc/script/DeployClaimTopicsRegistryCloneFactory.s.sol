@@ -15,15 +15,15 @@ import {ClaimTopicsRegistryCloneFactory} from "../src/ClaimTopicsRegistryCloneFa
  *   --private-key <PRIVATE_KEY>
  */
 contract DeployClaimTopicsRegistryCloneFactory is Script {
-    function run() external returns (ClaimTopicsRegistryCloneFactory factory) {
-        address deployer = vm.envAddress("DEPLOYER_ADDRESS");
+    function run() external {
+        address deployer = msg.sender;
         
         console.log("Deploying ClaimTopicsRegistryCloneFactory...");
         console.log("Deployer:", deployer);
         
         vm.startBroadcast();
         
-        factory = new ClaimTopicsRegistryCloneFactory(deployer);
+        ClaimTopicsRegistryCloneFactory factory = new ClaimTopicsRegistryCloneFactory(deployer);
         
         vm.stopBroadcast();
         
@@ -36,8 +36,6 @@ contract DeployClaimTopicsRegistryCloneFactory is Script {
         console.log("  factory.createRegistryWithTopics(owner, topics)");
         console.log("\nOr for a specific token:");
         console.log("  factory.createRegistryForTokenWithTopics(owner, tokenAddress, topics)");
-        
-        return factory;
     }
 }
 

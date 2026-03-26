@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {IdentityCloneFactory} from "../src/IdentityCloneFactory.sol";
 import {IdentityCloneable} from "../src/IdentityCloneable.sol";
 
@@ -25,7 +25,7 @@ contract IdentityCloneFactoryTest is Test {
 
     function testDeployment() public view {
         assertEq(factory.owner(), owner);
-        assertTrue(factory.implementation() != address(0));
+        assertTrue(factory.IMPLEMENTATION() != address(0));
         assertEq(factory.getTotalIdentities(), 0);
     }
 
@@ -76,7 +76,7 @@ contract IdentityCloneFactoryTest is Test {
 
         // Add claim to identity1 as user1
         vm.startPrank(user1);
-        bytes32 claimId = contract1.addClaim(
+        contract1.addClaim(
             1, // KYC topic
             1, // ECDSA scheme
             issuer,

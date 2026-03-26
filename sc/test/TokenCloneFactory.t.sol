@@ -29,7 +29,7 @@ contract TokenCloneFactoryTest is Test {
     }
 
     function test_Deployment() public view {
-        assertNotEq(address(factory.implementation()), address(0));
+        assertNotEq(address(factory.IMPLEMENTATION()), address(0));
         assertEq(factory.owner(), owner);
     }
 
@@ -44,7 +44,7 @@ contract TokenCloneFactoryTest is Test {
         address tokenAddress = factory.createToken(name, symbol, decimals, admin1);
 
         assertNotEq(tokenAddress, address(0));
-        assertNotEq(tokenAddress, factory.implementation());
+        assertNotEq(tokenAddress, factory.IMPLEMENTATION());
 
         TokenCloneable token = TokenCloneable(tokenAddress);
         assertEq(token.name(), name);
@@ -142,13 +142,13 @@ contract TokenCloneFactoryTest is Test {
     function test_GasSavings() public {
         // Deploy using factory (clone)
         uint256 gasBefore = gasleft();
-        address clonedToken = factory.createToken("Clone Token", "CLN", 18, admin1);
+        factory.createToken("Clone Token", "CLN", 18, admin1);
         uint256 cloneGas = gasBefore - gasleft();
 
         // Direct deployment
         gasBefore = gasleft();
         vm.prank(admin2);
-        TokenCloneable directToken = new TokenCloneable();
+        new TokenCloneable();
         uint256 directGas = gasBefore - gasleft();
 
         console.log("Clone deployment gas:", cloneGas);

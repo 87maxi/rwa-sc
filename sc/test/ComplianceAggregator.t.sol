@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test, console} from "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 import {ComplianceAggregator} from "../src/compliance/ComplianceAggregator.sol";
 import {MaxBalanceCompliance} from "../src/compliance/MaxBalanceCompliance.sol";
 import {MaxHoldersCompliance} from "../src/compliance/MaxHoldersCompliance.sol";
@@ -237,12 +237,13 @@ contract ComplianceAggregatorTest is Test {
         // Should be locked immediately
         vm.prank(user1);
         vm.expectRevert("Transfer not compliant");
+        // forge-lint: disable-next-line(erc20-unchecked-transfer)
         token1.transfer(user2, 50 ether);
 
         // Should work after lock period
         vm.warp(block.timestamp + LOCK_PERIOD + 1);
         vm.prank(user1);
-        token1.transfer(user2, 50 ether);
+        assertTrue(token1.transfer(user2, 50 ether));
         
         assertEq(token1.balanceOf(user2), 50 ether);
     }

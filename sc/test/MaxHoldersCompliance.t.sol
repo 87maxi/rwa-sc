@@ -47,7 +47,7 @@ contract MaxHoldersComplianceTest is Test {
         compliance.setTokenContract(address(token));
     }
 
-    function test_Constructor() public {
+    function test_Constructor() public view {
         assertEq(compliance.maxHolders(), MAX_HOLDERS);
         assertEq(compliance.holderCount(), 0);
         assertEq(compliance.owner(), owner);
@@ -113,7 +113,7 @@ contract MaxHoldersComplianceTest is Test {
         assertTrue(canTransfer);
     }
 
-    function test_CanTransfer_ToNewHolder_WhenUnderLimit() public {
+    function test_CanTransfer_ToNewHolder_WhenUnderLimit() public view {
         // No holders yet, should be allowed
         bool canTransfer = compliance.canTransfer(user1, user2, 100);
         assertTrue(canTransfer);
@@ -123,6 +123,7 @@ contract MaxHoldersComplianceTest is Test {
         // Fill up to max holders
         vm.startPrank(address(token));
         for (uint256 i = 0; i < MAX_HOLDERS; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
             address holder = address(uint160(i + 1000));
             token.setBalance(holder, 100);
             compliance.created(holder, 100);
@@ -289,6 +290,7 @@ contract MaxHoldersComplianceTest is Test {
 
         vm.startPrank(address(token));
         for (uint256 i = 0; i < numHolders; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
             address holder = address(uint160(i + 1000));
             token.setBalance(holder, 100);
             compliance.created(holder, 100);

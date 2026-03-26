@@ -13,8 +13,7 @@ import {IdentityCloneable} from "./IdentityCloneable.sol";
 contract IdentityCloneFactory is Ownable {
     using Clones for address;
 
-    // Implementation contract that will be cloned
-    address public immutable implementation;
+    address public immutable IMPLEMENTATION;
 
     // Mapping to track all created identities
     mapping(address => address[]) public userIdentities;
@@ -31,8 +30,7 @@ contract IdentityCloneFactory is Ownable {
      * @param initialOwner Owner of the factory contract
      */
     constructor(address initialOwner) Ownable(initialOwner) {
-        // Deploy the implementation contract
-        implementation = address(new IdentityCloneable());
+        IMPLEMENTATION = address(new IdentityCloneable());
     }
 
     /**
@@ -44,7 +42,7 @@ contract IdentityCloneFactory is Ownable {
         require(owner != address(0), "Invalid owner address");
 
         // Clone the implementation contract
-        identity = implementation.clone();
+        identity = IMPLEMENTATION.clone();
 
         // Initialize the clone with the owner
         IdentityCloneable(identity).initialize(owner);
@@ -81,7 +79,7 @@ contract IdentityCloneFactory is Ownable {
         require(owner != address(0), "Invalid owner address");
 
         // Clone the implementation contract
-        identity = implementation.clone();
+        identity = IMPLEMENTATION.clone();
 
         // Initialize the clone with factory as temporary owner
         IdentityCloneable identityContract = IdentityCloneable(identity);

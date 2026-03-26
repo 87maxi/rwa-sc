@@ -108,7 +108,7 @@ contract TokenTest is Test {
         identity.addClaim(AML_TOPIC, 1, issuer, "", "", "");
     }
 
-    function test_Constructor() public {
+    function test_Constructor() public view {
         assertEq(token.name(), "Security Token");
         assertEq(token.symbol(), "SEC");
         assertEq(token.decimals(), 18);
@@ -167,7 +167,7 @@ contract TokenTest is Test {
         assertEq(modulesAfter.length, countBefore - 1);
     }
 
-    function test_IsVerified() public {
+    function test_IsVerified() public view {
         assertTrue(token.isVerified(user1));
         assertTrue(token.isVerified(user2));
         assertTrue(token.isVerified(user3));
@@ -376,7 +376,7 @@ contract TokenTest is Test {
         assertTrue(token.canTransfer(user1, user2, 50 * 10**18));
     }
 
-    function test_GetComplianceModules() public {
+    function test_GetComplianceModules() public view {
         address[] memory modules = token.getComplianceModules();
         assertEq(modules.length, 3);
         assertEq(modules[0], address(maxBalanceCompliance));

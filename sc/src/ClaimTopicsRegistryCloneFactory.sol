@@ -13,8 +13,7 @@ import {ClaimTopicsRegistryCloneable} from "./ClaimTopicsRegistryCloneable.sol";
 contract ClaimTopicsRegistryCloneFactory is Ownable {
     using Clones for address;
 
-    // Implementation contract that will be cloned
-    address public immutable implementation;
+    address public immutable IMPLEMENTATION;
 
     // Mapping to track all created registries by owner
     mapping(address => address[]) public ownerRegistries;
@@ -34,8 +33,7 @@ contract ClaimTopicsRegistryCloneFactory is Ownable {
      * @param initialOwner Owner of the factory contract
      */
     constructor(address initialOwner) Ownable(initialOwner) {
-        // Deploy the implementation contract
-        implementation = address(new ClaimTopicsRegistryCloneable());
+        IMPLEMENTATION = address(new ClaimTopicsRegistryCloneable());
     }
 
     /**
@@ -47,7 +45,7 @@ contract ClaimTopicsRegistryCloneFactory is Ownable {
         require(owner != address(0), "Invalid owner address");
 
         // Clone the implementation contract
-        registry = implementation.clone();
+        registry = IMPLEMENTATION.clone();
 
         // Initialize the clone
         ClaimTopicsRegistryCloneable(registry).initialize(owner);
@@ -76,7 +74,7 @@ contract ClaimTopicsRegistryCloneFactory is Ownable {
         require(tokenRegistry[token] == address(0), "Token already has a registry");
 
         // Clone the implementation contract
-        registry = implementation.clone();
+        registry = IMPLEMENTATION.clone();
 
         // Initialize the clone
         ClaimTopicsRegistryCloneable(registry).initialize(owner);
@@ -104,7 +102,7 @@ contract ClaimTopicsRegistryCloneFactory is Ownable {
         require(owner != address(0), "Invalid owner address");
 
         // Clone the implementation contract
-        registry = implementation.clone();
+        registry = IMPLEMENTATION.clone();
 
         // Initialize the clone with factory as temporary owner
         ClaimTopicsRegistryCloneable registryContract = ClaimTopicsRegistryCloneable(registry);
@@ -144,7 +142,7 @@ contract ClaimTopicsRegistryCloneFactory is Ownable {
         require(tokenRegistry[token] == address(0), "Token already has a registry");
 
         // Clone the implementation contract
-        registry = implementation.clone();
+        registry = IMPLEMENTATION.clone();
 
         // Initialize the clone with factory as temporary owner
         ClaimTopicsRegistryCloneable registryContract = ClaimTopicsRegistryCloneable(registry);

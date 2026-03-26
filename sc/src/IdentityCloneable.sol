@@ -38,11 +38,6 @@ contract IdentityCloneable is OwnableUpgradeable {
 
     event ClaimRemoved(uint256 indexed topic, address indexed issuer);
 
-    /// @custom:oz-upgrades-unsafe-allow constructor
-    constructor() {
-        _disableInitializers();
-    }
-
     /**
      * @dev Initialize the identity contract (replaces constructor for clones)
      * @param initialOwner The owner of this identity

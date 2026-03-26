@@ -11,17 +11,17 @@ import {ComplianceAggregator} from "../src/compliance/ComplianceAggregator.sol";
  * Usage:
  * forge script script/DeployComplianceAggregator.s.sol:DeployComplianceAggregator \
  *   --rpc-url <RPC_URL> \
- *   --broadcast
+ *   --broadcast \
+ *   --private-key <PRIVATE_KEY>
  */
 contract DeployComplianceAggregator is Script {
-    function run() external returns (ComplianceAggregator aggregator) {
+    function run() external {
         address deployer = msg.sender;
         console.log("Deploying ComplianceAggregator with deployer:", deployer);
 
         vm.startBroadcast();
 
-        // Deploy the aggregator
-        aggregator = new ComplianceAggregator(deployer);
+        ComplianceAggregator aggregator = new ComplianceAggregator(deployer);
 
         vm.stopBroadcast();
 
@@ -39,8 +39,6 @@ contract DeployComplianceAggregator is Script {
         console.log("- Single contract for all tokens");
         console.log("- ~67% gas savings vs separate modules");
         console.log("- Centralized compliance management");
-
-        return aggregator;
     }
 }
 

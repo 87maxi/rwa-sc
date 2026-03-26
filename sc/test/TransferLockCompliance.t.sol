@@ -30,7 +30,7 @@ contract TransferLockComplianceTest is Test {
         compliance.setTokenContract(tokenContract);
     }
 
-    function test_Constructor() public {
+    function test_Constructor() public view {
         assertEq(compliance.lockPeriod(), LOCK_PERIOD);
         assertEq(compliance.owner(), owner);
         assertEq(compliance.tokenContract(), tokenContract);
@@ -69,7 +69,7 @@ contract TransferLockComplianceTest is Test {
         compliance.setLockPeriod(60 days);
     }
 
-    function test_CanTransfer_WhenNotLocked() public {
+    function test_CanTransfer_WhenNotLocked() public view {
         // User1 has no lock
         bool canTransfer = compliance.canTransfer(user1, user2, 100);
         assertTrue(canTransfer);
@@ -250,6 +250,7 @@ contract TransferLockComplianceTest is Test {
         vm.startPrank(tokenContract);
 
         for (uint256 i = 0; i < numUsers; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
             address user = address(uint160(i + 1000));
             compliance.created(user, 100);
 
@@ -263,6 +264,7 @@ contract TransferLockComplianceTest is Test {
         vm.warp(block.timestamp + LOCK_PERIOD + 1);
 
         for (uint256 i = 0; i < numUsers; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
             address user = address(uint160(i + 1000));
             assertFalse(compliance.isLocked(user));
             assertEq(compliance.getRemainingLockTime(user), 0);
